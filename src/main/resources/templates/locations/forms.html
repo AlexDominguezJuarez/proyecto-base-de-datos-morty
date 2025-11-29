@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de episodios</title>
+</head>
+<body>
+<h1>Formulario de episodios</h1>
+
+<form th:action="@{/locations/create}" th:object="${location}" method="post">
+    <input type="hidden" th:field="*{id}">
+    <br>
+
+    <label>Nombre:</label>
+    <input type="text" th:field="*{name}">
+    <div th:errors="*{name}"></div>
+    <br>
+
+    <label>Tipo:</label>
+    <input type="text" th:field="*{type}">
+    <div th:errors="*{type}"></div>
+    <br>
+
+    <label>Dimension:</label>
+    <input type="text" th:field="*{dimension}">
+    <div th:errors="*{dimension}"></div>
+    <br>
+
+    <label>Seleciona los personajes que pertenecen a esta localizacion:</label>
+    <select th:field="*{characterIds}">
+        <option th:each="character : ${characters}"
+                th:value="${character.id}"
+                th:text="${character.name}">
+        </option>
+    </select>
+    <div th:errors="*{characterIds}"></div>
+    <br>
+
+    <input type="submit" value="Enviar">
+</form>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de episodios</title>
+</head>
+<body>
+<h1>Formulario de episodios</h1>
+
+<form th:actions="@{/episodes/create}" th:object="${episode}" method="post">
+    <label>Nombre:</label>
+    <input type="text" th:field="${name}">
+
+    <label>Tipo:</label>
+
+    <label>Dimension:</label>
+
+    <label>Seleciona los personajes que peretenecen a este episodio:</label>
+
+
+
+
+</form>
+
+</body>
+</html>

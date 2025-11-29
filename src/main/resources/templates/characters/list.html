@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado</title>
+</head>
+<body>
+
+<h1>Listado de personajes</h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Especie</th>
+        <th>Status</th>
+        <th>Altura</th>
+        <th>Editar</th>
+    </tr>
+    <tr th:each="c : ${characters}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.species}"></td>
+        <td th:text="${c.status}"></td>
+        <td th:text="${c.height}"></td>
+        <td><a th:href="@{characters/edit/{id}(id=${c.id})}">Editar</a></td>
+    </tr>
+</table>
+
+<a th:href="@{/characters/create}">➕ Crear nuevo personaje</a>
+
+</body>
+</html>

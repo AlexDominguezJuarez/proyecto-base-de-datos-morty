@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de personajes</title>
+</head>
+<body>
+
+<h1>Formulario de personaje</h1>
+
+<form th:action="@{/characters/create}" th:object="${character}" method="post">
+    <input type="hidden" th:field="*{id}">
+
+    <label>Nombre: </label>
+    <input type="text" th:field="*{name}" required>
+    <div  th:errors="*{name}"></div>
+    <br>
+
+    <label>Especie: </label>
+    <input type="text" th:field="*{species}" required>
+    <div  th:errors="*{species}"></div>
+    <br>
+
+    <label>Género: </label>
+    <select th:field="*{gender}">
+        <option th:each="g : ${genders}" th:value="${g}" th:text="${g}"></option>
+    </select>
+    <div  th:errors="*{gender}"></div>
+    <br>
+
+    <label>Tipo: </label>
+    <input type="text" th:field="*{type}">
+    <div  th:errors="*{type}"></div>
+    <br>
+
+    <label>Status: </label>
+    <input type="text" th:field="*{status}">
+    <div  th:errors="*{status}"></div>
+    <br>
+
+    <label>Altura: </label>
+    <input type="number" step="0.01" th:field="*{height}">
+    <div  th:errors="*{height}"></div>
+    <br>
+
+    <label>Peso: </label>
+    <input type="number" step="0.01" th:field="*{weight}">
+    <div  th:errors="*{weight}"></div>
+    <br>
+
+    <label>Planeta: </label>
+    <select th:field="*{locationId}">
+        <option th:each="loc : ${locations}" th:value="${loc.id}" th:text="${loc.name}"></option>
+    </select>
+    <div  th:errors="*{locationId}"></div>
+    <br>
+
+    <label>Episodios: </label>
+    <div th:each="episodio : ${episodes}">
+        <label>
+            <input type="checkbox" th:value="${episodio.id}" th:field="*{episodesId}">
+            <span th:text="${episodio.name}"></span>
+        </label>
+        <br>
+    </div>
+    <div  th:errors="*{episodesId}"></div>
+    <br>
+
+    <input type="submit" value="Enviar">
+</form>
+
+</body>
+</html>
