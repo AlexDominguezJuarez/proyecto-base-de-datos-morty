@@ -28,21 +28,17 @@ public class CharacterService {
         return repository.findById(id).orElse(null);
     }
 
-    public String deleteCharacter(Long id) {
-        repository.deleteById(id);
-        return "Personaje con id " + id + " eliminado correctamente.";
-    }
 
     public void  saveCharacter(Character character) {
         characterRepository.save(character);
     }
 
-    /*public List<Character> obtenerPersonajesMasAltosQue170() {
-        return characterRepository.findCharactersTallerThan();
+
+    public int numeroDeCharacters(Long id) { return repository.findCharactersTotals();
     }
 
-*/
-    public int numeroDeCharacters(Long id) { return repository.findCharactersTotals();
+    public void deleteByid(Long id) {
+        repository.deleteById(id);
     }
 
 

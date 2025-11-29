@@ -31,7 +31,7 @@ public class CharacterController {
     }
 
 
-//DEL OTRO DIA
+
 
     @GetMapping
     public String list(Model model) {
@@ -44,18 +44,6 @@ public class CharacterController {
         model.addAttribute("character", service.findById(id));
         return "characters/detail";
     }
-
-    /*
-
-    @GetMapping("/altura")
-    public String altura(Model model) {
-        model.addAttribute("characters",service.obtenerPersonajesMasAltosQue170());
-        return  "characters/list";
-    }*/
-
-
-
-    //PRACTICA 3
 
 
     @GetMapping("/create")
@@ -113,10 +101,9 @@ public class CharacterController {
         characterDTO.setGender(character.getGender());
         characterDTO.setLocationId(character.getLocation().getId());
 
-        // Convertimos List<Episode> a List<Long>
         List<Long> episIds = new ArrayList<>();
-        for (Episode epi : character.getEpisodes()) {
-            episIds.add(epi.getId());
+        for (Episode ep : character.getEpisodes()) {
+            episIds.add(ep.getId());
         }
         characterDTO.setEpisodesId(episIds);
 
@@ -159,14 +146,14 @@ public class CharacterController {
         return "redirect:/characters";
     }
 
-   /* @GetMapping("/delete/{id}")
+    @GetMapping("/delete/{id}")
     public String delete(@PathVariable Long id) {
-        for (Character personaje:characters){
-           if (personaje.getId().equals(id)) {
-               characters.remove(personaje);
-           }
-        }
-        return "redirect:/characters/list";
-*/
+
+        service.deleteByid(id);
+
+
+        return "redirect:/characters";
+    }
+
 }
 
